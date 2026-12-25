@@ -5,6 +5,7 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import SendIcon from '@mui/icons-material/Send';
 import TextField from '@mui/material/TextField';
+import { siteConfig } from "../config/siteConfig";
 
 function Contact() {
 
@@ -49,7 +50,7 @@ function Contact() {
     // }
   };
 
-  return (
+  const contactContent = (
     <div id="contact">
       <div className="items-container">
         <div className="contact_wrapper">
@@ -109,6 +110,25 @@ function Contact() {
           </Box>
         </div>
       </div>
+    </div>
+  );
+
+  if (siteConfig.contactOption === "1") {
+    return contactContent;
+  }
+  if (siteConfig.contactOption === "2") {
+    return contactContent;
+  }
+  if (siteConfig.contactOption === "3") {
+    return contactContent;
+  }
+  if (siteConfig.contactOption === "4") {
+    return contactContent;
+  }
+
+  return (
+    <div className="container">
+      <h2>Error: Invalid Contact Option Select 1, 2, 3 or 4</h2>
     </div>
   );
 }

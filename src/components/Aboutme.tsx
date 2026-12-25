@@ -4,6 +4,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faReact, faDocker, faPython } from '@fortawesome/free-brands-svg-icons';
 import Chip from '@mui/material/Chip';
 import '../assets/styles/Aboutme.scss';
+import { siteConfig } from "../config/siteConfig";
 
 const labelsFirst = [
     "React",
@@ -42,7 +43,7 @@ const labelsThird = [
 ];
 
 function Aboutme() {
-    return (
+    const aboutmeContent = (
     <div className="container" id="aboutme">
         <div className="skills-container">
             <h1>About Me</h1>
@@ -85,6 +86,25 @@ function Aboutme() {
             </div>
         </div>
     </div>
+    );
+
+    if (siteConfig.aboutmeOption === "1") {
+        return aboutmeContent;
+    }
+    if (siteConfig.aboutmeOption === "2") {
+        return aboutmeContent;
+    }
+    if (siteConfig.aboutmeOption === "3") {
+        return aboutmeContent;
+    }
+    if (siteConfig.aboutmeOption === "4") {
+        return aboutmeContent;
+    }
+
+    return (
+        <div className="container">
+            <h2>Error: Invalid Aboutme Option Select 1, 2, 3 or 4</h2>
+        </div>
     );
 }
 

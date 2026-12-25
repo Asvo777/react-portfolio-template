@@ -5,12 +5,13 @@ import { faBriefcase } from '@fortawesome/free-solid-svg-icons';
 import { VerticalTimeline, VerticalTimelineElement }  from 'react-vertical-timeline-component';
 import 'react-vertical-timeline-component/style.min.css';
 import '../assets/styles/Experience.scss'
+import { siteConfig } from "../config/siteConfig";
 
 function Experience() {
-  return (
+  const experienceContent = (
     <div id="history">
       <div className="items-container">
-        <h1>Career History</h1>
+        <h1>Experiences</h1>
         <VerticalTimeline>
           <VerticalTimelineElement
             className="vertical-timeline-element--work"
@@ -64,6 +65,25 @@ function Experience() {
           </VerticalTimelineElement>
         </VerticalTimeline>
       </div>
+    </div>
+  );
+
+  if (siteConfig.experienceOption === "1") {
+    return experienceContent;
+  }
+  if (siteConfig.experienceOption === "2") {
+    return experienceContent;
+  }
+  if (siteConfig.experienceOption === "3") {
+    return experienceContent;
+  }
+  if (siteConfig.experienceOption === "4") {
+    return experienceContent;
+  }
+
+  return (
+    <div className="container">
+      <h2>Error: Invalid Experience Option Select 1, 2, 3 or 4</h2>
     </div>
   );
 }

@@ -1,8 +1,20 @@
-export const siteConfig = {
-  design: "design2", // Options: 1, 2, 3
-  scrolling: "vertical", // Options: vertical, horizontal
+export const siteConfig: {
+  design: "1" | "2" | "3";
+  scrolling: "vertical" | "horizontal";
+  heroOption: "1" | "2" | "3" | "4";
+  aboutmeOption: "1" | "2" | "3" | "4";
+  experienceVisible: boolean;
+  experienceOption: "1" | "2" | "3" | "4";
+  projectOption: "1" | "2" | "3" | "4";
+  contactOption: "1" | "2" | "3" | "4";
+  animation: "fade";
+  navigation: "floating";
+  darkMode: boolean;
+} = {
+  design: "1", // Options: 1, 2, 3
+  scrolling: "horizontal", // Options: vertical, horizontal
 
-  heroOption: "1", // Options: 1, 2, 3, 4
+  heroOption: "2", // Options: 1, 2, 3, 4
 
   aboutmeOption: "1", // Options: 1, 2, 3, 4
 
@@ -17,4 +29,4 @@ export const siteConfig = {
   navigation: "floating",
   
   darkMode: true,
-} as const;
+};

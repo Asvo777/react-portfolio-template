@@ -10,9 +10,10 @@ import mock08 from '../assets/images/mock08.png';
 import mock09 from '../assets/images/mock09.png';
 import mock10 from '../assets/images/mock10.png';
 import '../assets/styles/Project.scss';
+import { siteConfig } from "../config/siteConfig";
 
 function Project() {
-    return(
+    const projectContent = (
     <div className="projects-container" id="projects">
         <h1>Personal Projects</h1>
         <div className="projects-grid">
@@ -68,6 +69,25 @@ function Project() {
             </div>
         </div>
     </div>
+    );
+
+    if (siteConfig.projectOption === "1") {
+        return projectContent;
+    }
+    if (siteConfig.projectOption === "2") {
+        return projectContent;
+    }
+    if (siteConfig.projectOption === "3") {
+        return projectContent;
+    }
+    if (siteConfig.projectOption === "4") {
+        return projectContent;
+    }
+
+    return (
+        <div className="container">
+            <h2>Error: Invalid Project Option Select 1, 2, 3 or 4</h2>
+        </div>
     );
 }
 

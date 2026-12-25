@@ -8,6 +8,12 @@ body {
   font-size: 1.1rem !important;
 }
 
+html,
+body,
+#root {
+  height: 100%;
+}
+
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace !important;
   font-size: 1rem !important;
@@ -16,7 +22,64 @@ code {
 .main-container {
   position: relative;
   background-color: #0d1116;
+}
 
+.horizontal-scroll.main-container {
+  height: 100vh;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.horizontal-scroll.main-container::-webkit-scrollbar,
+.horizontal-scroll .section-track::-webkit-scrollbar,
+.horizontal-scroll .section-track > div::-webkit-scrollbar {
+  display: none;
+}
+
+.horizontal-scroll .section-track {
+  display: flex;
+  width: max-content;
+  min-height: calc(100vh - 64px);
+  margin-top: 64px;
+}
+
+.horizontal-scroll .section-track > div {
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: calc(100vh - 64px);
+  min-height: calc(100vh - 64px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-align: start;
+  scrollbar-width: none;
+}
+
+.horizontal-scroll .section-track > div:first-child > .container {
+  margin-top: 0;
+}
+
+.horizontal-scroll .section-track > div::-webkit-scrollbar {
+  display: none;
+}
+
+.horizontal-scroll .contact-section {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.horizontal-scroll .contact-section footer {
+  margin-top: auto;
+}
+
+.vertical-scroll.main-container {
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 a {
