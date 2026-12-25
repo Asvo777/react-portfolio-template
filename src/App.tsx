@@ -1,8 +1,8 @@
 import React, {useState, useEffect} from "react";
 import {
-  Main,
-  Timeline,
-  Expertise,
+  Hero,
+  Experience,
+  Aboutme,
   Project,
   Contact,
   Navigation,
@@ -10,6 +10,7 @@ import {
 } from "./components";
 import FadeIn from './components/FadeIn';
 import './index.scss';
+import { siteConfig } from "./config/siteConfig";
 
 function App() {
     const [mode, setMode] = useState<string>('dark');
@@ -30,9 +31,9 @@ function App() {
     <div className={`main-container ${mode === 'dark' ? 'dark-mode' : 'light-mode'}`}>
         <Navigation parentToChild={{mode}} modeChange={handleModeChange}/>
         <FadeIn transitionDuration={700}>
-            <Main/>
-            <Expertise/>
-            <Timeline/>
+            <Hero/>
+            <Aboutme/>
+            {siteConfig.experienceVisible && <Experience />}
             <Project/>
             <Contact/>
         </FadeIn>
